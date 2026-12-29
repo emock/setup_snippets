@@ -1,6 +1,6 @@
 #cloud-config
 
-hostname: debian2
+hostname: debian-apisec
 
 ssh_pwauth: true
 

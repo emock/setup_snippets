@@ -1,6 +1,6 @@
 #!/bin/bash
 
-IMAGE_NAME=debian-test
+IMAGE_NAME=debian-apisec
 HDD_SIZE=50G
 RAM=4096
 CPU=2
@@ -20,7 +20,8 @@ sudo virt-install \
   --memory "$RAM" \
   --vcpus "$CPU" \
   --disk path=/var/lib/libvirt/images/"$IMAGE_NAME".qcow2,format=qcow2,bus=virtio \
-  --network network=default,model=virtio \
+  --network network=labnat,model=virtio \
+  --network network=vulnerable,model=virtio \
   --os-variant debian13 \
   --cloud-init user-data=users.yaml \
   --graphics spice \

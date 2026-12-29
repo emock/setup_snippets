@@ -1,0 +1,28 @@
+---
+- name: Configure Debian
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install Git
+      ansible.builtin.apt:
+        name: git
+        state: present
+        update_cache: true
+
+    - name: Configure lab interface
+      ansible.builtin.copy:
+        dest: /etc/systemd/network/20-lab.network
+        mode: '0644'
+        content: |
+          [Match]
+          Name=enp2s0
+
+          [Network]
+          Address=10.11.0.30/24
+
+    - name: Reload network configuration
+      ansible.builtin.command: networkctl reload
+
+    - name: Configure lab interface
+      ansible.builtin.command: networkctl reconfigure enp2s0
